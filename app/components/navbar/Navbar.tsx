@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 
 import SearchFilters from './SearchFilters';
+import UserNav from './UserNav';
+import AddPropertyButton from './AddPropertyButton';
 
 const navbar = () => {
     return (
@@ -23,7 +25,9 @@ const navbar = () => {
                     </div>
 
                     <div className="flex items-center space-x-6">
-                        AddProperty - User nav
+                        <AddPropertyButton />
+                        
+                        <UserNav />
                     </div>
                 </div>
             </div>
