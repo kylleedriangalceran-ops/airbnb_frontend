@@ -7,7 +7,7 @@ const SearchFilters = () => {
             <div className="hidden lg:block">
                 <div className="flex flex-row items-center justify-between">
                     <div className="cursor-pointer w-[250px] h-[48px] lg:h-[64] px-8 flex flex-col justify-center rounded-full hover:bg-gray-100">
-                        <p className="text-xs font-semibold">Where</p>
+                        <p className="text-xs font-semibold">Where</p >
                         <p className="text-sm">Wanted location</p>
                     </div>
 
