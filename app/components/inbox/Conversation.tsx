@@ -1,17 +1,18 @@
-const Conversation = () => {
-    return (
-        <div>
-            <div className="px-6 py-4 cursor-pointer border border-gray-300 rounded-xl">
-                <p className="mb text-xl">
-                    John Doe
-                </p>
-                <p className="text-airbnb-dark">
-                    Go to conversation
-                </p>
+import Conversation from "@/app/components/inbox/Conversation"
 
-            </div>
-        </div>
-    )
+
+const InboxPage = () => {
+    return (
+            <main className="max-w-[1500px] max-auto px-6 pb-6 space-y-4">
+                    <h1 className="my-6 text-2xl">
+                        Inbox
+                    </h1>
+
+                    <Conversation />
+                    <Conversation />
+                    <Conversation />
+            </main>
+        )
 }
 
-export default Conversation
+export default InboxPage
