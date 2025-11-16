@@ -3,7 +3,11 @@
 import { useState } from "react";
 
 import MenuLink from "./MenuLink";
+import LoginModal from "../modals/LoginModal";
+import useLoginModal from "@/app/hooks/useLoginModal";
+
 const UserNav = () => {
+    const loginModal = useLoginModal();
     const [isOpen, setIsOpen] = useState(false)
 
     return (
@@ -25,7 +29,13 @@ const UserNav = () => {
                 <div className="w-[220px] absolute top-[60px] right-0 bg-white border rounded-xl shadow-md flex-col cursor-pointer">
                     <MenuLink
                         label='login'
-                        onClick={() => console.log('CLicked button')}
+                        onClick={() =>{ 
+                            console.log('CLicked button')
+
+                                setIsOpen(false);
+                                loginModal.open();
+
+                        }}
                     />
 
                     <MenuLink

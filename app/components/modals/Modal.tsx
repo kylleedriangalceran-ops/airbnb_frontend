@@ -13,7 +13,8 @@ interface ModalProps {
 const Modal: React.FC<ModalProps> = ({
     label,
     content,
-    isOpen
+    isOpen,
+    close
 }) => {
     const [showModal, setShowModal] = useState (isOpen)
 
@@ -30,7 +31,7 @@ const Modal: React.FC<ModalProps> = ({
     }, [close])
 
     if(!isOpen){
-        //return null;
+        return null;
     }
 
     return (
@@ -41,6 +42,7 @@ const Modal: React.FC<ModalProps> = ({
 
                         <header className="h-[60px] flex items-center p-6 rounded-t justify-center relative border-b">
                             <div 
+                                onClick={handleClose}
                                 className="p-3 absolute left-3 hover:bg-gray-300 rounded-full cursor-pointer"
                             >
                                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
