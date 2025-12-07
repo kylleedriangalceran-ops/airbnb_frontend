@@ -2,10 +2,13 @@ import Image from "next/image"
 import ReservationSidebar from "@/app/components/properties/ReservationSidebar"
 
 import apiService from "@/app/services/apiService"
+import { getUserId } from "@/app/lib/actions"
 
 const PropertyDetailPage = async ({params}: {params: Promise<{id: string}>}) => {
     const {id} = await params
     const property = await apiService.get(`/api/properties/${id}`)
+    const userId = await getUserId();
+
     return (
         <main className="max-w-[1500px] max-auto px-6 pb-6">
             <div className="w-full h-[64vh] mb-4 overflow-hidden rounded-xl relative">
@@ -52,6 +55,7 @@ const PropertyDetailPage = async ({params}: {params: Promise<{id: string}>}) => 
 
                     <ReservationSidebar
                         property={property}
+                        userId= {userId}
                     />
                 </div>
         </main>
