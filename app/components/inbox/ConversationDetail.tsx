@@ -1,8 +1,36 @@
 'use client'; 
 
+import { useEffect, useState, useRef } from "react";
 import CustomButton from "../forms/CustomButton";
+import { ConversationType } from "@/app/inbox/page";
+import useWebSocket, {ReadyState} from "react-use-websocket";
 
-const ConversationDetail = () => {
+
+interface ConversationDetailProps {
+    token: string;
+    userId: string;
+    conversation: ConversationType;
+}
+
+const ConversationDetail: React.FC<ConversationDetailProps> = ({
+    userId,
+    token,
+    conversation
+}) => {
+    const myUser = conversation.users?.find((user) => user.id == userId)
+    const otherUser = conversation.users?.find((user) => user.id != userId)
+
+    const { sendJsonMessage, lastJsonMessage, readyState } = useWebSocket(`${process.env.NEXT_PUBLIC_WS_HOST}/ws/${conversation.id}/?token=${token}`, {
+        share: false,
+        shouldReconnect: () => true,
+      },
+    )
+
+    useEffect(() => {
+        console.log("Connection state changed", readyState);
+    }, [readyState]);
+    
+    
     return (
         <>
             <div className="max-h-[400px] overflow-auto flex flex-col space-y-4">
@@ -29,7 +57,7 @@ const ConversationDetail = () => {
                             label='Send'
                             onClick={() => console.log("clicked")}
                             className="w-[100px]"
-                            />
+                />
                 
             </div>
         </>
