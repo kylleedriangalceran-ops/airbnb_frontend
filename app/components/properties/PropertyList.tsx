@@ -25,6 +25,7 @@ const PropertyList: React.FC<PropertyListProps> = ({
     landlord_id,
     favorites
 }) => {
+    // Hooks
     const params = useSearchParams();
     const searchModal = useSearchModal();
     const country = searchModal.query.country;
